@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGMI Sensitivity Calculator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0d1117;color:#fff;padding:30px 20px}
+.box{max-width:520px;margin:auto;background:#161b22;padding:30px;border-radius:16px}
+h1{text-align:center;margin-bottom:20px}
+label{display:block;margin:15px 0 5px;color:#ccc}
+select,input{width:100%;padding:12px;border-radius:8px;border:1px solid #333;background:#0d1117;color:#fff}
+button{width:100%;margin-top:20px;padding:14px;background:#f5c518;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+#result{margin-top:20px;background:#0d1117;padding:18px;border-radius:10px;line-height:1.9;white-space:pre-line}
+</style>
+</head>
+<body><div class="box">
+<h1>🎯 BGMI Sensitivity Calculator</h1>
+<label>Play style</label>
+<select id="style"><option value="balanced">Balanced</option><option value="aggressive">Aggressive (fast)</option><option value="sniper">Sniper (slow, steady)</option></select>
+<label>Gyroscope</label>
+<select id="gyro"><option value="on">Always On</option><option value="off">Off</option></select>
+<label>Fingers</label>
+<select id="fingers"><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+<button onclick="calc()">Calculate</button>
+<div id="result">Select your style and tap Calculate.</div>
+</div>
+<script>
+function calc(){
+  const style=document.getElementById('style').value;
+  const gyro=document.getElementById('gyro').value;
+  const f=parseInt(document.getElementById('fingers').value);
+  let cam={red:55,x2:36,x3:26,x4:20,x6:14};
+  let ads={red:50,x2:34,x3:24,x4:18,x6:10};
+  let gy={red:330,x2:290,x3:245,x4:205,x6:95};
+  if(style==='aggressive'){for(let k in cam){cam[k]+=10;ads[k]+=8;gy[k]+=25;}}
+  if(style==='sniper'){for(let k in cam){cam[k]-=8;ads[k]-=6;gy[k]-=20;}}
+  if(f>=4){for(let k in gy)gy[k]+=10;}
+  let out=`Camera — Red Dot: ${cam.red}, 2x: ${cam.x2}, 3x: ${cam.x3}, 4x: ${cam.x4}, 6x: ${cam.x6}\nADS — Red Dot: ${ads.red}, 2x: ${ads.x2}, 3x: ${ads.x3}, 4x: ${ads.x4}, 6x: ${ads.x6}`;
+  if(gyro==='on')out+=`\nGyroscope — Red Dot: ${gy.red}, 2x: ${gy.x2}, 3x: ${gy.x3}, 4x: ${gy.x4}, 6x: ${gy.x6}`;
+  out+=`\n\nTip: Scope climbs while firing? Increase that scope's Gyro by 10-20.`;
+  document.getElementById('result').textContent=out;
+}
+</script></body></html>
